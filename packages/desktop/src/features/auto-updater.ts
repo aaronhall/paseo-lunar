@@ -392,7 +392,9 @@ const appUpdatePacing = createAppUpdatePacing({
 
 const appUpdateService = createAppUpdateService({
   runtime: new ElectronAppUpdateRuntime(),
-  isPackaged: () => app.isPackaged,
+  // Paseo Lunar: never self-update; upstream's feed would replace this build with official
+  // Paseo. Still enabled under Vitest so upstream's updater tests keep covering this code.
+  isPackaged: () => app.isPackaged && process.env.VITEST === "true",
   now: () => Date.now(),
   bucket: async (version) => rolloutBucket(await getStagingUserId(), version),
   pacing: appUpdatePacing,

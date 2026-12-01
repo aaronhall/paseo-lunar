@@ -21,7 +21,16 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$SCRIPT_PATH")" && pwd)
 RESOURCES_DIR=$(CDPATH= cd -- "${SCRIPT_DIR}/.." && pwd)
 
 MACOS_DIR="${RESOURCES_DIR}/../MacOS"
-MACOS_HELPER_EXECUTABLE="${RESOURCES_DIR}/../Frameworks/Paseo Helper.app/Contents/MacOS/Paseo Helper"
+# Paseo Lunar: name the helper after the bundle's main executable instead of hard-coding
+# "Paseo", matching resolveNodeExecPath() in src/daemon/runtime-paths.ts.
+MACOS_EXECUTABLE_NAME=Paseo
+for candidate in "${MACOS_DIR}"/*; do
+  if [ -f "$candidate" ] && [ -x "$candidate" ]; then
+    MACOS_EXECUTABLE_NAME=$(basename "$candidate")
+    break
+  fi
+done
+MACOS_HELPER_EXECUTABLE="${RESOURCES_DIR}/../Frameworks/${MACOS_EXECUTABLE_NAME} Helper.app/Contents/MacOS/${MACOS_EXECUTABLE_NAME} Helper"
 
 # macOS CLI invocations must enter Electron through the agent Helper. Launching
 # the main APPL executable here makes later daemon supervision inherit app UI

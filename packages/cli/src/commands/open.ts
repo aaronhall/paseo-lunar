@@ -7,6 +7,9 @@ import { buildAgentDeepLink, type AgentDeepLinkTarget } from "@getpaseo/protocol
 function findDesktopApp(): string | null {
   if (process.platform === "darwin") {
     const candidates = [
+      // Paseo Lunar: prefer the Lunar build when it is installed.
+      "/Applications/Paseo Lunar.app",
+      path.join(homedir(), "Applications", "Paseo Lunar.app"),
       "/Applications/Paseo.app",
       path.join(homedir(), "Applications", "Paseo.app"),
     ];

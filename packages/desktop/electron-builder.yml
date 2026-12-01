@@ -1,6 +1,7 @@
 npmRebuild: false
-appId: sh.paseo.desktop
-productName: Paseo
+# Paseo Lunar: own ID and name, so it runs next to official Paseo.
+appId: com.aaronhall.paseo-lunar
+productName: Paseo Lunar
 executableName: Paseo
 protocols:
   - name: Paseo agent link
@@ -37,16 +38,22 @@ extraResources:
     to: editor-target-icons
 publish:
   provider: github
-  owner: getpaseo
-  repo: paseo
+  owner: aaronhall
+  repo: paseo-lunar
 mac:
-  artifactName: "Paseo-${version}-${arch}.${ext}"
+  # Paseo Lunar: names the bundle and main executable (helpers use productName).
+  executableName: Paseo Lunar
+  artifactName: "PaseoLunar-${version}-${arch}.${ext}"
   minimumSystemVersion: "13.0.0"
   category: public.app-category.developer-tools
   # An Icon Composer document, compiled by Xcode's actool (26 or later) at build time.
-  icon: assets/icon.icon
-  hardenedRuntime: true
-  notarize: true
+  # Paseo Lunar: use the prebuilt .icns so builds don't need full Xcode 26.
+  icon: assets/icon.icns
+  # Paseo Lunar: no Developer ID, so sign ad hoc. Ad hoc signing needs hardened
+  # runtime off (it only matters for notarization, which local builds skip).
+  identity: "-"
+  hardenedRuntime: false
+  notarize: false
   entitlements: build/entitlements.mac.plist
   entitlementsInherit: build/entitlements.mac.inherit.plist
   extraResources:
