@@ -9,18 +9,12 @@ tracking upstream releases, with an open plugin system you can hack on.
 
 ## How this fork works
 
+Maintainer and agent details (safety rules, conventions, update procedure) are in
+[`lunar/AGENTS.md`](../lunar/AGENTS.md).
+
 - The `lunar` branch is upstream's latest stable release tag plus a small
   stack of Lunar commits. Each commit subject starts with `lunar:`.
-- When upstream ships a release, the stack is rebased onto the new tag:
-
-  ```bash
-  git fetch upstream --tags
-  git rebase --onto <new-tag> <old-tag> lunar
-  ```
-
-  Release tags are not on upstream `main` (each has a release commit on a
-  side branch), so `--onto` replays only the Lunar commits.
-
+- When upstream ships a stable release, the stack is rebased onto the new tag.
 - Lunar code lives in new files where possible, and edits to upstream files are
   kept small and marked with a `Paseo Lunar:` comment.
 

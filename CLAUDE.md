@@ -1,5 +1,9 @@
 # CLAUDE.md
 
+> **Paseo Lunar:** this checkout is Paseo Lunar, a soft fork that rebases onto upstream releases.
+> Before any work, read [lunar/AGENTS.md](lunar/AGENTS.md). Its daemon-safety, git, build, and
+> release rules override this file where they conflict.
+
 Paseo is a mobile app for monitoring and controlling your local AI coding agents from anywhere. Your dev environment, in your pocket. Connects directly to your actual development environment — your code stays on your machine.
 
 **Supported agents:** Claude Code, Codex, GitHub Copilot, OpenCode, Pi, Antigravity, and Muse Code.
